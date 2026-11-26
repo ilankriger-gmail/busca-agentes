@@ -1,0 +1,31 @@
+{
+  "name": "busca-agentes-packages",
+  "private": true,
+  "version": "0.1.3",
+  "description": "Busca para Agentes: /.well-known/search for Next.js sites outside Cloudflare (npm packages, CLI, MCP server)",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ilankriger-gmail/busca-agentes.git"
+  },
+  "homepage": "https://busca-agentes.com",
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" build",
+    "test": "vitest run",
+    "typecheck": "pnpm -r --if-present typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.33.4",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

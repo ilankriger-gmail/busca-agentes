@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.busca-agentes/mcp",
+  "title": "Busca para Agentes",
+  "description": "Add /.well-known/search (agent search endpoint) to a Next.js site: register, index, usage, credit.",
+  "version": "0.1.3",
+  "websiteUrl": "https://api.busca-agentes.com",
+  "repository": {
+    "url": "https://github.com/ilankriger-gmail/busca-agentes",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@busca-agentes/mcp",
+      "version": "0.1.3",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BUSCA_AGENTES_API_URL",
+          "description": "Hosted API origin (default https://api.busca-agentes.com)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "BUSCA_AGENTES_ADMIN_KEY",
+          "description": "Account admin key returned by create_account",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "BUSCA_AGENTES_API_KEY",
+          "description": "Site API key returned by register_site",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

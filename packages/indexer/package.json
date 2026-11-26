@@ -1,0 +1,45 @@
+{
+  "name": "@busca-agentes/indexer",
+  "version": "0.1.1",
+  "description": "Sitemap crawler, chunker, embeddings, and pgvector hybrid search",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@busca-agentes/core": "workspace:*",
+    "@electric-sql/pglite": "^0.3.14",
+    "@neondatabase/serverless": "^1.0.2",
+    "node-html-parser": "^7.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ilankriger-gmail/busca-agentes.git",
+    "directory": "packages/indexer"
+  },
+  "homepage": "https://busca-agentes.com",
+  "bugs": {
+    "url": "https://github.com/ilankriger-gmail/busca-agentes/issues"
+  }
+}

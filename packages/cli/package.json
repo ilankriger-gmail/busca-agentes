@@ -1,0 +1,43 @@
+{
+  "name": "busca-agentes",
+  "version": "0.1.3",
+  "description": "CLI to install Search for Agents (/.well-known/search) on a Next.js site",
+  "type": "module",
+  "bin": {
+    "busca-agentes": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://busca-agentes.com",
+  "keywords": [
+    "nextjs",
+    "search",
+    "agents",
+    "well-known",
+    "llms-txt",
+    "ai-search",
+    "vercel"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ilankriger-gmail/busca-agentes.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/ilankriger-gmail/busca-agentes/issues"
+  }
+}

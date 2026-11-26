@@ -1,0 +1,17 @@
+export {
+  createSearchHandlers,
+  resolveBackend,
+  type AgentSearchConfig,
+  type AgentSearchMode,
+  type SearchRouteHandlers,
+} from "./handlers.js";
+export { createHostedSearchBackend } from "./hosted.js";
+export {
+  createAgentSearchProxy,
+  agentSearchProxyConfig,
+} from "./proxy.js";
+export {
+  agentSearchMetadata,
+  agentSearchDiscovery,
+  type AgentSearchMetadataInput,
+} from "./metadata.js";

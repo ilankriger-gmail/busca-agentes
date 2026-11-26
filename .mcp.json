@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "busca-agentes": {
+      "command": "npx",
+      "args": ["-y", "@busca-agentes/mcp"]
+    }
+  }
+}

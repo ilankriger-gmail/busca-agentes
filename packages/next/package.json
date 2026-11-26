@@ -1,0 +1,63 @@
+{
+  "name": "@busca-agentes/next",
+  "version": "0.1.3",
+  "description": "Next.js App Router helpers for /.well-known/search (Search for Agents)",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@busca-agentes/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "next": ">=14",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://busca-agentes.com",
+  "keywords": [
+    "nextjs",
+    "search",
+    "agents",
+    "well-known",
+    "llms-txt",
+    "ai-search",
+    "vercel"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ilankriger-gmail/busca-agentes.git",
+    "directory": "packages/next"
+  },
+  "bugs": {
+    "url": "https://github.com/ilankriger-gmail/busca-agentes/issues"
+  }
+}

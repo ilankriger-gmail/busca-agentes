@@ -1,0 +1,39 @@
+{
+  "name": "@busca-agentes/core",
+  "version": "0.1.1",
+  "description": "Search for Agents spec: Markdown results, GET/QUERY parsing, quota math",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ilankriger-gmail/busca-agentes.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://busca-agentes.com",
+  "bugs": {
+    "url": "https://github.com/ilankriger-gmail/busca-agentes/issues"
+  }
+}

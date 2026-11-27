@@ -1,6 +1,6 @@
 {
   "name": "@busca-agentes/next",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Next.js App Router helpers for /.well-known/search (Search for Agents)",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -25,7 +25,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@busca-agentes/core": "workspace:*"
+    "@busca-agentes/core": "^0.1.2"
   },
   "peerDependencies": {
     "next": ">=14",

@@ -1,6 +1,6 @@
 {
   "name": "@busca-agentes/core",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Search for Agents spec: Markdown results, GET/QUERY parsing, quota math",
   "type": "module",
   "main": "./dist/index.cjs",

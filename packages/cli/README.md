@@ -20,7 +20,7 @@ Live demo: https://busca-agentes.com/.well-known/search?q=frete
 
 ## Pricing
 
-1,000 free queries per site per month. Then prepaid credit at US$ 0.75 per 1,000 queries (Mercado Pago).
+1,000 free queries per site per month. Then prepaid credit at US$ 0.75 per 1,000 queries (Stripe Checkout, USD). Pix in BRL is available for Brazil.
 
 ## Related
 

@@ -26,9 +26,9 @@ Optional env: `BUSCA_AGENTES_API_URL` (default https://api.busca-agentes.com), `
 | `install_nextjs` | Writes the route, proxy and metadata into a Next.js app |
 | `index_site` | Crawls the sitemap and indexes pages |
 | `get_usage` | Free queries used this month and prepaid credit |
-| `create_credit_link` | Payment link (Mercado Pago) for the human owner to buy credit |
+| `create_credit_link` | Payment link (Stripe USD, or Pix/Mercado Pago in BRL for Brazil) for the human owner to buy credit |
 
-Pricing: 1,000 free queries/site/month, then US$ 0.75 per 1,000.
+Pricing: 1,000 free queries/site/month, then US$ 0.75 per 1,000 (Stripe, USD). Pix in BRL is an option for Brazil.
 
 MCP Registry name: `com.busca-agentes/mcp`
 

@@ -39,7 +39,7 @@ Cursor / any MCP client (`.cursor/mcp.json`, `.mcp.json`, `claude_desktop_config
 }
 ```
 
-Tools, in the order you normally call them: `create_account` → `register_site` → `install_nextjs` → `index_site` → `get_usage` → `create_credit_link` (returns a Mercado Pago link for the **human** owner; never pay it yourself).
+Tools, in the order you normally call them: `create_account` → `register_site` → `install_nextjs` → `index_site` → `get_usage` → `create_credit_link` (returns a Stripe Checkout link in USD for the **human** owner, or Pix / Mercado Pago in BRL for Brazil; never pay it yourself).
 
 MCP Registry name: [`com.busca-agentes/mcp`](https://registry.modelcontextprotocol.io/v0.1/servers/com.busca-agentes%2Fmcp/versions/latest).
 
@@ -68,7 +68,7 @@ Live demo: https://busca-agentes.com/.well-known/search?q=quanto%20custa%20o%20g
 ## Pricing
 
 - **1,000 free queries per site per UTC month.**
-- Then prepaid credit at **US$ 0.75 per 1,000 queries** (Pix, card or Mercado Pago balance; billed in BRL).
+- Then prepaid credit at **US$ 0.75 per 1,000 queries** (Stripe Checkout in USD; Brazil can pay Pix / Mercado Pago in BRL).
 
 ## Packages
 

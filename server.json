@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.busca-agentes/mcp",
   "title": "Busca para Agentes",
-  "description": "Add /.well-known/search (agent search endpoint) to a Next.js site: register, index, usage, credit.",
-  "version": "0.1.3",
+  "description": "Add /.well-known/search (agent search endpoint) to a Next.js site: register, index, usage, Stripe USD credit (Pix in BRL for Brazil).",
+  "version": "0.1.4",
   "websiteUrl": "https://api.busca-agentes.com",
   "repository": {
     "url": "https://github.com/ilankriger-gmail/busca-agentes",
@@ -15,7 +15,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@busca-agentes/mcp",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "transport": {
         "type": "stdio"
       },

@@ -4,6 +4,8 @@ Next.js App Router helpers for **Busca para Agentes**: a `/.well-known/search` e
 
 Env: `BUSCA_AGENTES_API_KEY` (required), `BUSCA_AGENTES_API_URL` (default https://api.busca-agentes.com).
 
+Pricing: 1,000 free queries per site per month, then US$ 0.75 per 1,000 (Stripe, USD). Pix in BRL is available for Brazil.
+
 ```ts
 // app/.well-known/search/route.ts
 import { createSearchHandlers } from "@busca-agentes/next";

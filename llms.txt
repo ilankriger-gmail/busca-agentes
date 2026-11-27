@@ -18,7 +18,7 @@ Or MCP: `npx -y @busca-agentes/mcp` (tools: create_account → register_site →
 - POST /v1/sites/{id}/index (Bearer adminKey) → crawls sitemap.xml, embeds pages
 - GET /v1/sites/{id}/usage (Bearer adminKey)
 - GET|HEAD|QUERY /v1/search (Bearer site apiKey) → Markdown; add ?format=json for hits
-- POST /v1/billing/checkout (Bearer adminKey) {queries?} → Mercado Pago payment URL for the human owner (503 if billing not configured)
+- POST /v1/billing/checkout (Bearer adminKey) {queries?, method?} → Stripe Checkout URL in USD (default); method=pix or method=mercadopago for Brazil (BRL). Falls back to Mercado Pago if Stripe is not configured; 503 if billing is not configured
 - GET /v1/health
 
 ## Search contract (on the customer site)
@@ -32,7 +32,7 @@ Live demo: https://busca-agentes.com/.well-known/search?q=quanto%20custa%20o%20g
 
 ## Pricing
 
-1,000 free queries per site per UTC month, then prepaid credit at US$ 0.75 per 1,000 queries. HTTP 429 when exhausted.
+1,000 free queries per site per UTC month, then prepaid credit at US$ 0.75 per 1,000 queries (Stripe Checkout, USD; Pix / Mercado Pago in BRL for Brazil). HTTP 429 when exhausted.
 
 ## More
 

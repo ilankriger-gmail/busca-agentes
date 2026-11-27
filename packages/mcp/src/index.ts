@@ -1,2 +1,2 @@
 export { createMcpServer } from "./server.js";
-export { apiUrl, api } from "./client.js";
+export { apiUrl, api, formatApiError } from "./client.js";

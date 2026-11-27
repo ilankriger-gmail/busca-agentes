@@ -3,7 +3,7 @@
   "name": "com.busca-agentes/mcp",
   "title": "Busca para Agentes",
   "description": "Add /.well-known/search to a Next.js site: register, index, usage, credit (Stripe USD, Pix BRL).",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "websiteUrl": "https://api.busca-agentes.com",
   "repository": {
     "url": "https://github.com/ilankriger-gmail/busca-agentes",
@@ -15,7 +15,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@busca-agentes/mcp",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "transport": {
         "type": "stdio"
       },

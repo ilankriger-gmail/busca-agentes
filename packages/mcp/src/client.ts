@@ -5,6 +5,34 @@ export function apiUrl(): string {
   );
 }
 
+export function formatApiError(
+  status: number,
+  parsed: unknown,
+  raw: string,
+): string {
+  const envelope =
+    parsed && typeof parsed === "object"
+      ? (parsed as { error?: unknown }).error
+      : undefined;
+  if (envelope && typeof envelope === "object") {
+    const err = envelope as {
+      code?: string;
+      message?: string;
+      how_to_fix?: string;
+    };
+    const lines = [
+      err.message ?? err.code ?? `API ${status}`,
+      err.code ? `code: ${err.code}` : null,
+      err.how_to_fix ? `how_to_fix: ${err.how_to_fix}` : null,
+    ].filter((line): line is string => Boolean(line));
+    return lines.join("\n");
+  }
+  if (typeof envelope === "string") {
+    return envelope;
+  }
+  return `API ${status}: ${raw}`;
+}
+
 export async function api(
   path: string,
   options: {
@@ -38,11 +66,7 @@ export async function api(
     json = { raw: text, status: res.status };
   }
   if (!res.ok) {
-    throw new Error(
-      typeof json === "object" && json && "error" in json
-        ? String((json as { error: string }).error)
-        : `API ${res.status}: ${text}`,
-    );
+    throw new Error(formatApiError(res.status, json, text));
   }
   return json;
 }

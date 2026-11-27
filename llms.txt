@@ -25,7 +25,7 @@ Or MCP: `npx -y @busca-agentes/mcp` (tools: create_account → register_site →
 
 GET https://{site}/.well-known/search?q={query}
 QUERY https://{site}/.well-known/search with text/plain body or JSON {"q": "..."}
-Response: text/markdown. Missing q → 400. Headers: Allow: GET, HEAD, QUERY; Accept-Query: text/plain, application/json.
+Response: text/markdown. Missing q → 400 agent-readable error (`missing_query` + `how_to_fix`; JSON if Accept prefers application/json). Aliases: query=, question=. Headers: Allow: GET, HEAD, QUERY; Accept-Query: text/plain, application/json.
 Discovery: <meta name="agent:instructions|agent:endpoint|agent:method|agent:documentation">.
 
 Live demo: https://busca-agentes.com/.well-known/search?q=quanto%20custa%20o%20geisha

@@ -3,11 +3,13 @@ import { formatSearchMarkdown } from "./markdown.js";
 import {
   emptyHead,
   markdownResponse,
-  methodNotAllowed,
-  plainResponse,
   quotaExceededResponse,
   searchResponseHeaders,
 } from "./headers.js";
+import {
+  searchErrorHead,
+  searchErrorResponse,
+} from "./errors.js";
 import {
   DEFAULT_MATCH_THRESHOLD,
   DEFAULT_MAX_RESULTS,
@@ -28,15 +30,28 @@ export async function handleSearchRequest(
   }
 
   if (!["GET", "HEAD", "QUERY"].includes(method)) {
-    return methodNotAllowed();
+    if (method === "HEAD") {
+      return searchErrorHead(request, {
+        ok: false,
+        status: 405,
+        code: "method_not_allowed",
+        message: "Method Not Allowed",
+      });
+    }
+    return searchErrorResponse(request, {
+      ok: false,
+      status: 405,
+      code: "method_not_allowed",
+      message: "Method Not Allowed",
+    });
   }
 
   const parsed = await parseSearchQuery(request);
   if (!parsed.ok) {
     if (method === "HEAD") {
-      return emptyHead(parsed.status, false);
+      return searchErrorHead(request, parsed);
     }
-    return plainResponse(parsed.body, parsed.status);
+    return searchErrorResponse(request, parsed);
   }
 
   if (options.quota && options.siteId) {

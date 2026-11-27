@@ -1,6 +1,6 @@
 # @busca-agentes/next
 
-Next.js App Router helpers for **Busca para Agentes**: a `/.well-known/search` endpoint for AI agents (GET/HEAD/QUERY, Markdown results) plus the `agent:*` discovery meta tags. Easiest setup: `npx busca-agentes init --origin https://your-site.com --email you@your-site.com`.
+Next.js App Router helpers for **Busca para Agentes**: a `/.well-known/search` endpoint for AI agents (GET/HEAD/QUERY, Markdown results) plus the `agent:*` discovery meta tags. Missing `q` returns HTTP 400 with `code`/`how_to_fix` (JSON if `Accept` prefers `application/json`). Easiest setup: `npx busca-agentes init --origin https://your-site.com --email you@your-site.com`.
 
 Env: `BUSCA_AGENTES_API_KEY` (required), `BUSCA_AGENTES_API_URL` (default https://api.busca-agentes.com).
 

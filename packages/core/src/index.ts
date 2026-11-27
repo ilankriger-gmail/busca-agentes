@@ -33,7 +33,24 @@ export {
   normalizeScores,
   parseSearchMarkdown,
 } from "./markdown.js";
-export { parseSearchQuery } from "./query.js";
+export { parseSearchQuery, firstQueryAlias } from "./query.js";
+export {
+  acceptPrefersJson,
+  describedByLink,
+  missingQueryFailure,
+  MISSING_QUERY_CODE,
+  MISSING_QUERY_HOW_TO_FIX,
+  requestOrigin,
+  searchErrorDocument,
+  searchErrorHead,
+  searchErrorMarkdown,
+  searchErrorResponse,
+} from "./errors.js";
+export type {
+  SearchErrorCode,
+  SearchErrorDocument,
+  SearchQueryFailure,
+} from "./errors.js";
 export {
   searchResponseHeaders,
   markdownResponse,

@@ -51,7 +51,7 @@ QUERY https://{site}/.well-known/search      # body: text/plain, or JSON {"q": "
 ```
 
 - Response: `text/markdown`, relevant chunks with a `score`; not a generated answer. Add `?format=json` on the hosted API for structured hits.
-- Missing query: HTTP `400`, body `Missing query parameter: ?q=`.
+- Missing query: HTTP `400` agent-readable error (`code`, `how_to_fix`, examples). JSON if `Accept: application/json`, otherwise Markdown. Aliases: `query=`, `question=`.
 - Headers: `Allow: GET, HEAD, QUERY` and `Accept-Query: text/plain, application/json`.
 - Quota exhausted: HTTP `429`.
 - Discovery tags in `<head>`:

@@ -12,22 +12,17 @@ export function createAgentSearchProxy() {
     if (url.pathname !== "/.well-known/search") return undefined;
     if (request.method.toUpperCase() !== "QUERY") return undefined;
 
-    const { parseSearchQuery } = await import("@busca-agentes/core");
+    const { parseSearchQuery, searchErrorResponse } = await import(
+      "@busca-agentes/core"
+    );
     const parsed = await parseSearchQuery(request);
     if (!parsed.ok) {
-      return new Response(parsed.body, {
-        status: parsed.status,
-        headers: {
-          Allow: "GET, HEAD, QUERY",
-          "Accept-Query": "text/plain, application/json",
-          "Content-Type": "text/plain; charset=utf-8",
-        },
-      });
+      return searchErrorResponse(request, parsed);
     }
 
     const target = new URL(request.url);
     const headers = new Headers();
-    headers.set("Accept", "text/markdown");
+    headers.set("Accept", request.headers.get("accept") ?? "text/markdown");
     if (parsed.q.length > 1800) {
       headers.set("x-agent-search-q", parsed.q);
       target.searchParams.delete("q");

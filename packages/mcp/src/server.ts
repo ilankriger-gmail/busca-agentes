@@ -7,7 +7,7 @@ import { join } from "node:path";
 export function createMcpServer(): McpServer {
   const server = new McpServer({
     name: "busca-agentes",
-    version: "0.1.4",
+    version: "0.1.5",
   });
 
   server.tool(

@@ -1,6 +1,6 @@
 {
   "name": "busca-agentes",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "CLI to install Search for Agents (/.well-known/search) on a Next.js site",
   "type": "module",
   "bin": {

@@ -2,7 +2,16 @@ import { describe, expect, it } from "vitest";
 import { handleSearchRequest } from "../handler.js";
 import { createMemoryQuotaStore } from "../quota.js";
 import { parseSearchMarkdown } from "../markdown.js";
-import { ALLOW_METHODS, ACCEPT_QUERY, MISSING_QUERY_BODY } from "../types.js";
+import {
+  ALLOW_METHODS,
+  ACCEPT_QUERY,
+  DEFAULT_DOCUMENTATION,
+  MISSING_QUERY_BODY,
+} from "../types.js";
+import {
+  MISSING_QUERY_HOW_TO_FIX,
+  describedByLink,
+} from "../errors.js";
 import type { SearchBackend, SearchHit } from "../types.js";
 
 const sampleHits: SearchHit[] = [
@@ -53,12 +62,20 @@ describe("handleSearchRequest GET", () => {
     expect(parsed.hits[0].score).toBe(1);
   });
 
-  it("returns 400 without q", async () => {
+  it("returns 400 markdown without q", async () => {
     const res = await handleSearchRequest(new Request(url()), {
       backend: backend(),
     });
     expect(res.status).toBe(400);
-    expect(await res.text()).toBe(MISSING_QUERY_BODY);
+    expect(res.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
+    expect(res.headers.get("link")).toBe(describedByLink());
+    const body = await res.text();
+    expect(Buffer.byteLength(body, "utf8")).toBeLessThan(800);
+    expect(body).toContain("# missing_query");
+    expect(body).toContain(MISSING_QUERY_BODY);
+    expect(body).toContain(MISSING_QUERY_HOW_TO_FIX);
+    expect(body).toContain("https://serra.example/.well-known/search?q=example");
+    expect(body).toContain(DEFAULT_DOCUMENTATION);
   });
 
   it("returns 400 for empty q", async () => {
@@ -66,7 +83,59 @@ describe("handleSearchRequest GET", () => {
       backend: backend(),
     });
     expect(res.status).toBe(400);
-    expect(await res.text()).toBe(MISSING_QUERY_BODY);
+    expect(await res.text()).toContain(MISSING_QUERY_BODY);
+  });
+
+  it("returns 400 for whitespace-only q", async () => {
+    const res = await handleSearchRequest(new Request(`${url()}?q=%20%20`), {
+      backend: backend(),
+    });
+    expect(res.status).toBe(400);
+    expect(res.headers.get("link")).toBe(describedByLink());
+    expect(await res.text()).toContain("# missing_query");
+  });
+
+  it("accepts query= as a fallback alias for q", async () => {
+    const res = await handleSearchRequest(
+      new Request(`${url()}?query=cataui`),
+      { backend: backend() },
+    );
+    expect(res.status).toBe(200);
+    expect(parseSearchMarkdown(await res.text()).query).toBe("cataui");
+  });
+
+  it("lets q win over query=", async () => {
+    const res = await handleSearchRequest(
+      new Request(`${url()}?q=cataui&query=ignored`),
+      { backend: backend() },
+    );
+    expect(res.status).toBe(200);
+    expect(parseSearchMarkdown(await res.text()).query).toBe("cataui");
+  });
+
+  it("returns JSON missing_query when Accept prefers application/json", async () => {
+    const res = await handleSearchRequest(
+      new Request(url(), { headers: { Accept: "application/json" } }),
+      { backend: backend() },
+    );
+    expect(res.status).toBe(400);
+    expect(res.headers.get("content-type")).toBe(
+      "application/json; charset=utf-8",
+    );
+    expect(res.headers.get("link")).toBe(describedByLink());
+    const body = await res.json();
+    expect(body).toEqual({
+      error: {
+        code: "missing_query",
+        message: MISSING_QUERY_BODY,
+        how_to_fix: MISSING_QUERY_HOW_TO_FIX,
+        examples: [
+          "https://serra.example/.well-known/search?q=example",
+          "https://serra.example/.well-known/search?q=free+shipping",
+        ],
+        documentation: DEFAULT_DOCUMENTATION,
+      },
+    });
   });
 
   it("returns 405 for POST", async () => {
@@ -76,6 +145,7 @@ describe("handleSearchRequest GET", () => {
     );
     expect(res.status).toBe(405);
     expect(res.headers.get("allow")).toBe(ALLOW_METHODS);
+    expect(await res.text()).toMatch(/method not allowed/i);
   });
 });
 
@@ -122,6 +192,33 @@ describe("handleSearchRequest QUERY", () => {
     expect(parseSearchMarkdown(await res.text()).query).toBe(
       "chocolate e caramelo",
     );
+  });
+
+  it("returns 400 markdown for an empty QUERY body", async () => {
+    const res = await handleSearchRequest(
+      new Request(url(), {
+        method: "QUERY",
+        headers: { "Content-Type": "text/plain" },
+        body: "",
+      }),
+      { backend: backend() },
+    );
+    expect(res.status).toBe(400);
+    expect(res.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
+    expect(await res.text()).toContain(MISSING_QUERY_BODY);
+  });
+
+  it("accepts JSON QUERY {query:} when q is absent", async () => {
+    const res = await handleSearchRequest(
+      new Request(url(), {
+        method: "QUERY",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: "cataui" }),
+      }),
+      { backend: backend() },
+    );
+    expect(res.status).toBe(200);
+    expect(parseSearchMarkdown(await res.text()).query).toBe("cataui");
   });
 });
 

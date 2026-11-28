@@ -1,6 +1,8 @@
 # busca-agentes
 
-Add a standard **`/.well-known/search`** endpoint (the open "Search for Agents" contract) to any **Next.js** site, so research and shopping AI agents can search your content instead of crawling it.
+Add a **`/.well-known/search`** endpoint to any **Next.js** site, compatible with [Cloudflare's Search for Agents endpoint](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/), so AI agents can search your content instead of crawling it.
+
+Install notes below are written so a coding agent (Claude Code, Cursor, Codex) can follow them step by step.
 
 ## One command
 
@@ -17,10 +19,11 @@ This installs `@busca-agentes/next`, creates `app/.well-known/search/route.ts`, 
 - `Allow: GET, HEAD, QUERY`, `Accept-Query: text/plain, application/json`
 
 Live demo: https://busca-agentes.com/.well-known/search?q=frete
+Store pages: https://busca-agentes.com/demo
 
 ## Pricing
 
-1,000 free queries per site per month. Then prepaid credit at US$ 0.75 per 1,000 queries (Stripe Checkout, USD). Pix in BRL is available for Brazil.
+1,000 free queries per site per month. Then prepaid credit at US$ 0.75 per 1,000 queries (Stripe Checkout, USD, card).
 
 ## Related
 

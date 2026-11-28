@@ -1,7 +1,7 @@
 {
   "name": "busca-agentes",
-  "version": "0.1.6",
-  "description": "CLI to install Search for Agents (/.well-known/search) on a Next.js site",
+  "version": "0.1.7",
+  "description": "CLI to install /.well-known/search on a Next.js site (Cloudflare Search for Agents compatible)",
   "type": "module",
   "bin": {
     "busca-agentes": "./dist/index.js"

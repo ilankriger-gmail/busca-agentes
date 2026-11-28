@@ -45,7 +45,7 @@ async function main() {
   }
 
   if (command === "help" || command === "--help" || command === "-h") {
-    console.log(`busca-agentes — install Search for Agents on a Next.js App Router site
+    console.log(`busca-agentes — install /.well-known/search on a Next.js App Router site (compatible with Cloudflare's Search for Agents endpoint)
 
 Usage:
   npx busca-agentes init [--origin https://example.com] [--api-url https://api.example] [--email you@site.com]

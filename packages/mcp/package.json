@@ -1,6 +1,6 @@
 {
   "name": "@busca-agentes/mcp",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "MCP server to install and operate Busca para Agentes on a Next.js site",
   "type": "module",
   "mcpName": "com.busca-agentes/mcp",

@@ -1,7 +1,7 @@
 {
   "name": "@busca-agentes/next",
-  "version": "0.1.6",
-  "description": "Next.js App Router helpers for /.well-known/search (Search for Agents)",
+  "version": "0.1.7",
+  "description": "Next.js App Router helpers for /.well-known/search, compatible with Cloudflare Search for Agents",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

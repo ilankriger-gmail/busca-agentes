@@ -1,44 +1,56 @@
 # Busca para Agentes
 
-> Hosted API that gives any Next.js site a standard `/.well-known/search` endpoint (open "Search for Agents" contract): research and shopping AI agents query the site and get Markdown chunks instead of crawling pages. This API is for coding agents that install and operate it. Research/shopping agents should call the site origin at `/.well-known/search`, not this API.
+Hosted `/.well-known/search` for Next.js sites that are not on Cloudflare, compatible with Cloudflare's Search for Agents endpoint.
 
-## Install (coding agent, 1 command)
+## If you are a research or shopping agent
+
+Do not crawl every page. Read `agent:*` meta tags, then:
+
+```
+GET https://{origin}/.well-known/search?q={query}
+```
+
+or
+
+```
+QUERY https://{origin}/.well-known/search
+Content-Type: text/plain
+
+{query}
+```
+
+JSON QUERY body: `{"q":"{query}"}`.
+
+Response `text/markdown; charset=utf-8`:
+
+```
+# Search results for: "{query}"
+
+## {source} (score: 1.000)
+
+{retrieved markdown}
+
+---
+```
+
+Missing q → HTTP 400 agent-readable error (`code: missing_query`, `how_to_fix`, examples). JSON when `Accept` prefers `application/json`, otherwise Markdown. `query=` / `question=` aliases work if `q` is absent.
+Quota exceeded → HTTP 429.
+
+## If you are a coding agent installing this on a Next.js App Router site
+
+Install notes below are written so a coding agent (Claude Code, Cursor, Codex) can follow them step by step.
 
 ```
 npx busca-agentes init --origin https://example.com --email owner@example.com
+npx -y @busca-agentes/mcp
 ```
 
-Or MCP: `npx -y @busca-agentes/mcp` (tools: create_account → register_site → install_nextjs → index_site → get_usage → create_credit_link). MCP Registry name: com.busca-agentes/mcp.
+That command installs `@busca-agentes/next`, writes `app/.well-known/search/route.ts`, writes `proxy.ts` (QUERY shim), injects `agent:*` metadata, registers the site, and starts indexing `sitemap.xml`.
 
-## Endpoints (base https://api.busca-agentes.com)
+MCP server `@busca-agentes/mcp` tools: `create_account`, `register_site`, `install_nextjs`, `index_site`, `get_usage`, `create_credit_link`.
 
-- POST /v1/accounts {email} → {id, adminKey} (409 if email exists). No human needed.
-- POST /v1/sites (Bearer adminKey) {origin, sitemapUrl?} → {id, apiKey, env}
-- GET /v1/sites (Bearer adminKey)
-- POST /v1/sites/{id}/index (Bearer adminKey) → crawls sitemap.xml, embeds pages
-- GET /v1/sites/{id}/usage (Bearer adminKey)
-- GET|HEAD|QUERY /v1/search (Bearer site apiKey) → Markdown; add ?format=json for hits
-- POST /v1/billing/checkout (Bearer adminKey) {queries?, method?} → Stripe Checkout URL in USD (default); method=pix or method=mercadopago for Brazil (BRL). Falls back to Mercado Pago if Stripe is not configured; 503 if billing is not configured
-- GET /v1/health
+Hosted API OpenAPI: `apps/api/public/openapi.yaml`.
+Spec decisions: `SPEC.md`.
+Human dashboard: `apps/api` `/dashboard`.
 
-## Search contract (on the customer site)
-
-GET https://{site}/.well-known/search?q={query}
-QUERY https://{site}/.well-known/search with text/plain body or JSON {"q": "..."}
-Response: text/markdown. Missing q → 400 agent-readable error (`missing_query` + `how_to_fix`; JSON if Accept prefers application/json). Aliases: query=, question=. Headers: Allow: GET, HEAD, QUERY; Accept-Query: text/plain, application/json.
-Discovery: <meta name="agent:instructions|agent:endpoint|agent:method|agent:documentation">.
-
-Live demo: https://busca-agentes.com/.well-known/search?q=quanto%20custa%20o%20geisha
-
-## Pricing
-
-1,000 free queries per site per UTC month, then prepaid credit at US$ 0.75 per 1,000 queries (Stripe Checkout, USD; Pix / Mercado Pago in BRL for Brazil). HTTP 429 when exhausted.
-
-## More
-
-- Full docs: https://api.busca-agentes.com/llms-full.txt
-- OpenAPI: https://api.busca-agentes.com/openapi.yaml
-- MCP server card: https://api.busca-agentes.com/.well-known/mcp.json
-- Source (MIT): https://github.com/ilankriger-gmail/busca-agentes
-- MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/com.busca-agentes%2Fmcp/versions/latest
-- npm: busca-agentes, @busca-agentes/next, @busca-agentes/mcp
+Free: 1,000 queries / site / UTC month. Prepaid: US$ 0.75 / 1,000 queries (Stripe, USD, card).

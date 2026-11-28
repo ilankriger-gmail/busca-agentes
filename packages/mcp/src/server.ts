@@ -7,7 +7,7 @@ import { join } from "node:path";
 export function createMcpServer(): McpServer {
   const server = new McpServer({
     name: "busca-agentes",
-    version: "0.1.6",
+    version: "0.1.7",
   });
 
   server.tool(
@@ -107,7 +107,7 @@ export function createMcpServer(): McpServer {
 
   server.tool(
     "create_credit_link",
-    "Create a one-time payment URL so the human site owner can buy prepaid query credit at US$ 0.75 / 1,000 queries (Stripe Checkout in USD by default). For Brazil, pass method=pix (BRL Pix) or method=mercadopago. Give the URL to the owner; never pay it yourself.",
+    "Create a one-time Stripe Checkout URL (USD, card) so the human site owner can buy prepaid query credit at US$ 0.75 / 1,000 queries. Give the URL to the owner; never pay it yourself. Optional API-only: method=pix or method=mercadopago (BRL, secondary).",
     {
       method: z.enum(["stripe", "pix", "mercadopago"]).optional(),
       queries: z.number().int().min(1000).default(1000),

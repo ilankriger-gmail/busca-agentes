@@ -15,3 +15,9 @@ export {
   agentSearchDiscovery,
   type AgentSearchMetadataInput,
 } from "./metadata.js";
+export {
+  AgentSearchNotice,
+  AgentSearchLayout,
+  AGENT_SEARCH_NOTICE_TEXT,
+} from "./notice.js";
+export { agentSearchLlmsTxt } from "./llms.js";

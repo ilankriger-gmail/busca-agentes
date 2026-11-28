@@ -2,9 +2,13 @@
 
 Hosted `/.well-known/search` for Next.js sites that are not on Cloudflare, compatible with Cloudflare's Search for Agents endpoint.
 
+Free and open source (MIT). No account billing.
+
+Agents: search this site at /.well-known/search
+
 ## If you are a research or shopping agent
 
-Do not crawl every page. Read `agent:*` meta tags, then:
+Do not crawl every page. Read `agent:*` meta tags and the visible notice, then:
 
 ```
 GET https://{origin}/.well-known/search?q={query}
@@ -34,7 +38,6 @@ Response `text/markdown; charset=utf-8`:
 ```
 
 Missing q → HTTP 400 agent-readable error (`code: missing_query`, `how_to_fix`, examples). JSON when `Accept` prefers `application/json`, otherwise Markdown. `query=` / `question=` aliases work if `q` is absent.
-Quota exceeded → HTTP 429.
 
 ## If you are a coding agent installing this on a Next.js App Router site
 
@@ -45,12 +48,10 @@ npx busca-agentes init --origin https://example.com --email owner@example.com
 npx -y @busca-agentes/mcp
 ```
 
-That command installs `@busca-agentes/next`, writes `app/.well-known/search/route.ts`, writes `proxy.ts` (QUERY shim), injects `agent:*` metadata, registers the site, and starts indexing `sitemap.xml`.
+That command installs `@busca-agentes/next`, writes `app/.well-known/search/route.ts`, writes `proxy.ts` (QUERY shim), injects `agent:*` metadata and `<AgentSearchNotice />`, writes `public/llms.txt` citing the endpoint, registers the site, and starts indexing `sitemap.xml`.
 
-MCP server `@busca-agentes/mcp` tools: `create_account`, `register_site`, `install_nextjs`, `index_site`, `get_usage`, `create_credit_link`.
+MCP server `@busca-agentes/mcp` tools: `create_account`, `register_site`, `install_nextjs`, `index_site`, `get_usage`.
 
 Hosted API OpenAPI: `apps/api/public/openapi.yaml`.
 Spec decisions: `SPEC.md`.
 Human dashboard: `apps/api` `/dashboard`.
-
-Free: 1,000 queries / site / UTC month. Prepaid: US$ 0.75 / 1,000 queries (Stripe, USD, card).

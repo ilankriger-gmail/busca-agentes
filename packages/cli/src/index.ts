@@ -22,6 +22,7 @@ async function main() {
       email: flag("email"),
       skipInstall: boolFlag("skip-install"),
       skipRegister: boolFlag("skip-register"),
+      visibleNotice: !boolFlag("no-visible-notice"),
     });
     console.log(
       JSON.stringify(
@@ -32,8 +33,8 @@ async function main() {
           origin: result.origin,
           wrote: result.wrote,
           next: [
-            "Commit the generated route and proxy files.",
-            "Confirm agent:* tags appear in the HTML <head>.",
+            "Commit the generated route, proxy, and public/llms.txt files.",
+            "Confirm agent:* tags appear in the HTML <head> and AgentSearchNotice is visible.",
             "GET /.well-known/search?q=test after the index job finishes.",
           ],
         },
@@ -55,9 +56,10 @@ What init does:
   1. Adds @busca-agentes/next
   2. Writes app/.well-known/search/route.ts (GET, HEAD, QUERY)
   3. Writes proxy.ts so QUERY works on Next.js 16
-  4. Injects agent:* metadata in app/layout.tsx
-  5. Registers the site on the hosted API and starts indexing
-  6. Writes BUSCA_AGENTES_* keys to .env.local
+  4. Injects agent:* metadata and <AgentSearchNotice /> (skip with --no-visible-notice)
+  5. Writes public/llms.txt citing /.well-known/search
+  6. Registers the site on the hosted API and starts indexing
+  7. Writes BUSCA_AGENTES_* keys to .env.local
 `);
     return;
   }

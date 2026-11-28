@@ -223,7 +223,7 @@ describe("handleSearchRequest QUERY", () => {
 });
 
 describe("quota counter", () => {
-  it("serves the free allowance then returns 429", async () => {
+  it("counts queries and never returns 429 for usage", async () => {
     const quota = createMemoryQuotaStore({ freeLimit: 2 });
     const options = {
       backend: backend(),
@@ -231,51 +231,13 @@ describe("quota counter", () => {
       siteId: "site_1",
     };
 
-    const first = await handleSearchRequest(
-      new Request(`${url()}?q=cataui`),
-      options,
-    );
-    const second = await handleSearchRequest(
-      new Request(`${url()}?q=cataui`),
-      options,
-    );
-    const third = await handleSearchRequest(
-      new Request(`${url()}?q=cataui`),
-      options,
-    );
-
-    expect(first.status).toBe(200);
-    expect(second.status).toBe(200);
-    expect(third.status).toBe(429);
-    expect(await third.text()).toMatch(/quota exceeded/i);
-    expect(quota.snapshot("site_1").usedFree).toBe(2);
-  });
-
-  it("consumes prepaid credit after the free allowance", async () => {
-    const quota = createMemoryQuotaStore({
-      freeLimit: 1,
-      creditsBySite: { site_1: 1 },
-    });
-    const options = { backend: backend(), quota, siteId: "site_1" };
-
-    expect(
-      (await handleSearchRequest(new Request(`${url()}?q=cataui`), options))
-        .status,
-    ).toBe(200);
-    expect(quota.snapshot("site_1")).toMatchObject({
-      usedFree: 1,
-      credits: 1,
-    });
-
-    expect(
-      (await handleSearchRequest(new Request(`${url()}?q=cataui`), options))
-        .status,
-    ).toBe(200);
-    expect(quota.snapshot("site_1").credits).toBe(0);
-
-    expect(
-      (await handleSearchRequest(new Request(`${url()}?q=cataui`), options))
-        .status,
-    ).toBe(429);
+    for (let i = 0; i < 5; i += 1) {
+      const res = await handleSearchRequest(
+        new Request(`${url()}?q=cataui`),
+        options,
+      );
+      expect(res.status).toBe(200);
+    }
+    expect(quota.snapshot("site_1").usedFree).toBe(5);
   });
 });

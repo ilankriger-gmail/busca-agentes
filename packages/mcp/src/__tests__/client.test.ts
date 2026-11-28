@@ -21,20 +21,20 @@ describe("formatApiError", () => {
     expect(text).toContain("POST /v1/accounts");
   });
 
-  it("passes through 402 insufficient_credit", () => {
+  it("passes through 410 billing_removed", () => {
     const text = formatApiError(
-      402,
+      410,
       {
         error: {
-          code: "insufficient_credit",
-          message: "insufficient credit",
-          how_to_fix: "Call POST /v1/billing/checkout",
+          code: "billing_removed",
+          message: "Busca para Agentes is now free; billing was removed.",
+          how_to_fix: "No payment is required. Search is free.",
         },
       },
       "",
     );
-    expect(text).toContain("code: insufficient_credit");
-    expect(text).toContain("how_to_fix: Call POST /v1/billing/checkout");
+    expect(text).toContain("code: billing_removed");
+    expect(text).toContain("billing was removed");
   });
 
   it("still accepts a legacy string error field", () => {

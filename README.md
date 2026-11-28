@@ -7,6 +7,8 @@
 
 Hosted [`/.well-known/search`](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/) for **Next.js sites that are not on Cloudflare** (Vercel or elsewhere). Compatible with [Cloudflare's Search for Agents endpoint](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/). AI agents send a question and get relevant Markdown chunks with source URLs instead of crawling.
 
+**Free and open source (MIT). No account billing.**
+
 Primary audience: **developer-tool documentation sites**, where coding agents (Claude Code, Codex, Cursor, OpenCode) already search.
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=busca-agentes&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBidXNjYS1hZ2VudGVzL21jcCJdfQ%3D%3D)
@@ -18,9 +20,9 @@ npx busca-agentes init --origin https://your-docs.com --email you@your-docs.com
 npx -y @busca-agentes/mcp
 ```
 
-**Pricing (USD):** 1,000 free queries per site per month, then **US$0.75 per 1,000 queries**, paid by card via Stripe.
+You get a hosted index plus a **query report** of usage this month. Which agents queried, what they asked, and unanswered queries: *coming soon*.
 
-You get a hosted index plus a **query report** of usage this month (free queries used, remaining allowance, prepaid credit). Which agents queried, what they asked, and unanswered queries: *coming soon*.
+Cite `/.well-known/search` in visible text and in `llms.txt`, not only as `agent:*` tags in `<head>`. `npx busca-agentes init` adds `<AgentSearchNotice />` by default (text: Agents: search this site at /.well-known/search).
 
 - GitHub: https://github.com/ilankriger-gmail/busca-agentes
 - npm: https://www.npmjs.com/package/busca-agentes
@@ -33,9 +35,9 @@ You get a hosted index plus a **query report** of usage this month (free queries
 | Package | Use |
 | --- | --- |
 | `busca-agentes` | CLI (`npx busca-agentes init`) |
-| `@busca-agentes/next` | App Router: route + `agent:*` |
+| `@busca-agentes/next` | App Router: route + `agent:*` + `AgentSearchNotice` |
 | `@busca-agentes/mcp` | MCP server (stdio + HTTP) |
-| `@busca-agentes/core` | Markdown format, GET/QUERY, quota |
+| `@busca-agentes/core` | Markdown format, GET/QUERY, usage counters |
 | `@busca-agentes/indexer` | Sitemap, embeddings, pgvector |
 
 ## For the research/shopping agent
@@ -57,15 +59,21 @@ Tags in `<head>`:
 <meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">
 ```
 
+Visible line (on by default):
+
+```html
+<p>Agents: search this site at <a href="/.well-known/search">/.well-known/search</a></p>
+```
+
 ## For the coding agent (install)
 
 ```bash
 npx busca-agentes init --origin https://your-site.com --email you@your-site.com
 ```
 
-This installs `@busca-agentes/next`, creates `app/.well-known/search/route.ts`, adds `proxy.ts` (QUERY shim on Next.js 16), injects `agent:*`, registers the site, and starts indexing `sitemap.xml`.
+This installs `@busca-agentes/next`, creates `app/.well-known/search/route.ts`, adds `proxy.ts` (QUERY shim on Next.js 16), injects `agent:*` and `<AgentSearchNotice />`, writes `public/llms.txt` citing the endpoint, registers the site, and starts indexing `sitemap.xml`.
 
-MCP: `pnpm --filter @busca-agentes/mcp start` (stdio) or `start:http`. Tools: `create_account`, `register_site`, `install_nextjs`, `index_site`, `get_usage`, `create_credit_link`.
+MCP: `pnpm --filter @busca-agentes/mcp start` (stdio) or `start:http`. Tools: `create_account`, `register_site`, `install_nextjs`, `index_site`, `get_usage`.
 
 ## Monorepo
 
@@ -79,14 +87,11 @@ pnpm --filter @busca-agentes/api dev    # http://127.0.0.1:43124  dashboard /das
 
 The demo uses embedded Postgres (PGlite + pgvector). Without embedding keys, a local hash + FTS still returns real chunks.
 
-## Quota and payment
+## Usage
 
-- 1,000 free queries / site / UTC month
-- Prepaid credit: **US$ 0.75 / 1,000** (Stripe Checkout, USD, card)
-- Exhausted: HTTP 429
-- Missing keys: `POST /v1/billing/checkout` returns HTTP 503 `{"error":{"code":"billing_not_configured","message":"...","how_to_fix":"..."}}`
+Search is free. The API counts queries per site per UTC month (`GET /v1/sites/{id}/usage`). There is no credit balance and no free-tier block. A per-site rate limit (~120 requests / minute) may return HTTP 429 `too_many_requests` as anti-abuse.
 
-Optional Brazil methods (`method: "pix"` or `"mercadopago"`, BRL) exist on the API only; they are not the default.
+`POST /v1/billing/checkout` and mock billing complete return HTTP 410 `{error:{code:"billing_removed",message:"Busca para Agentes is now free; billing was removed."}}`.
 
 ## Environment variables
 
@@ -96,11 +101,7 @@ See `.env.example`. No real secrets belong in the repository.
 | --- | --- |
 | `DATABASE_URL` | Neon (Postgres + pgvector). Empty → PGlite |
 | `AI_GATEWAY_API_KEY` / `OPENAI_API_KEY` | embeddings |
-| `BUSCA_STRIPE_SECRET_KEY` / `BUSCA_STRIPE_WEBHOOK_SECRET` | Stripe USD checkout |
-| `STRIPE_PRICE_USD_PER_1000` | USD per 1,000 queries (default 0.75) |
 | `BUSCA_AGENTES_API_URL` / `BUSCA_AGENTES_API_KEY` | Next.js site in hosted mode |
-
-`STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` remain accepted as aliases. `MERCADOPAGO_ACCESS_TOKEN` is optional (Brazil, API reference only).
 
 ## Publish and deploy
 
@@ -132,19 +133,12 @@ MCP Registry: `mcp-publisher` with `packages/mcp/server.json` (`mcpName` is alre
 ```bash
 # apps/api
 cd apps/api && npx vercel --prod
-# set DATABASE_URL, AI_GATEWAY_API_KEY, BUSCA_STRIPE_*, BUSCA_AGENTES_PUBLIC_URL
+# set DATABASE_URL, AI_GATEWAY_API_KEY, BUSCA_AGENTES_PUBLIC_URL
 
 # apps/demo
 cd apps/demo && npx vercel --prod
 # BUSCA_AGENTES_SITE_ORIGIN=https://busca-agentes.com
 ```
-
-Stripe webhook: `https://<api>/v1/billing/stripe/webhook`
-
-### Enable payments
-
-1. Stripe: no product needed (`price_data` on Checkout). `BUSCA_STRIPE_SECRET_KEY` + webhook `checkout.session.completed` (and optionally `payment_intent.succeeded`)
-2. Without keys, `POST /v1/billing/checkout` returns 503 unless mock billing is explicitly enabled
 
 ## Docs for agents
 

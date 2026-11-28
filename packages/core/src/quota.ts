@@ -10,25 +10,16 @@ export function monthKey(date: Date = new Date()): string {
   return `${year}-${month}`;
 }
 
-export function decideQuota(input: {
+/**
+ * Usage is counted, never blocked. Billing and prepaid credit were removed.
+ * `credits` is ignored; the field remains so existing stores keep compiling.
+ */
+export function decideQuota(_input: {
   usedFree: number;
   credits: number;
   freeLimit?: number;
 }): QuotaResult {
-  const freeLimit = input.freeLimit ?? FREE_QUERIES_PER_MONTH;
-  if (input.usedFree < freeLimit) {
-    return { ok: true, bucket: "free" };
-  }
-  if (input.credits > 0) {
-    return { ok: true, bucket: "credit" };
-  }
-  return {
-    ok: false,
-    reason: "exhausted",
-    usedFree: input.usedFree,
-    credits: input.credits,
-    freeLimit,
-  };
+  return { ok: true, bucket: "free" };
 }
 
 export function prepaidQueriesForUsd(usd: number): number {
@@ -61,18 +52,12 @@ export function createMemoryQuotaStore(options?: {
       const key = `${siteId}:${currentMonth()}`;
       const usedFree = used.get(key) ?? 0;
       const remainingCredits = credits.get(siteId) ?? 0;
-      const decision = decideQuota({
+      used.set(key, usedFree + 1);
+      return decideQuota({
         usedFree,
         credits: remainingCredits,
         freeLimit,
       });
-      if (!decision.ok) return decision;
-      if (decision.bucket === "free") {
-        used.set(key, usedFree + 1);
-      } else {
-        credits.set(siteId, remainingCredits - 1);
-      }
-      return decision;
     },
     snapshot(siteId: string) {
       return {

@@ -1,6 +1,6 @@
 {
   "name": "@busca-agentes/indexer",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Sitemap crawler, chunker, embeddings, and pgvector hybrid search",
   "type": "module",
   "main": "./dist/index.cjs",

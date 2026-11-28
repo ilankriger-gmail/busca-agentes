@@ -88,16 +88,13 @@ export function createSearchHandlers(
     } catch (error) {
       const status = (error as { status?: number }).status;
       if (status === 429) {
-        return new Response(
-          "Query quota exceeded. This site has used its included 1000 queries this month and has no prepaid credit.",
-          {
-            status: 429,
-            headers: {
-              Allow: "GET, HEAD, QUERY",
-              "Content-Type": "text/plain; charset=utf-8",
-            },
+        return new Response("Too many requests. Retry shortly.", {
+          status: 429,
+          headers: {
+            Allow: "GET, HEAD, QUERY",
+            "Content-Type": "text/plain; charset=utf-8",
           },
-        );
+        });
       }
       const message = error instanceof Error ? error.message : "Search failed";
       return new Response(message, {

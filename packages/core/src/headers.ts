@@ -49,8 +49,5 @@ export function methodNotAllowed(): Response {
 }
 
 export function quotaExceededResponse(): Response {
-  return plainResponse(
-    "Query quota exceeded. This site has used its included 1000 queries this month and has no prepaid credit.",
-    429,
-  );
+  return plainResponse("Too many requests. Retry shortly.", 429);
 }

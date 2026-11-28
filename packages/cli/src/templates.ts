@@ -36,10 +36,22 @@ BUSCA_AGENTES_MODE=hosted
 }
 
 export function layoutMetadataSnippet(origin: string): string {
-  return `import { agentSearchMetadata } from "@busca-agentes/next";
+  return `import { agentSearchMetadata, AgentSearchNotice } from "@busca-agentes/next";
 
 const agent = agentSearchMetadata({
   origin: ${JSON.stringify(origin)},
 });
+`;
+}
+
+export function llmsTxtTemplate(origin: string): string {
+  const host = origin.replace(/\/$/, "");
+  return `# Agent search
+
+Agents: search this site at /.well-known/search
+
+GET ${host}/.well-known/search?q={query}
+
+Compatible with Cloudflare's Search for Agents endpoint.
 `;
 }

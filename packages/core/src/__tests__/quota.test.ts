@@ -7,28 +7,18 @@ import {
 } from "../quota.js";
 
 describe("decideQuota", () => {
-  it("uses free queries first", () => {
+  it("never blocks, including after the old 1000-query mark", () => {
     expect(decideQuota({ usedFree: 0, credits: 0 })).toEqual({
       ok: true,
       bucket: "free",
     });
-    expect(decideQuota({ usedFree: 999, credits: 0 })).toEqual({
+    expect(decideQuota({ usedFree: 1000, credits: 0 })).toEqual({
       ok: true,
       bucket: "free",
     });
-  });
-
-  it("uses credit after 1000 free queries", () => {
-    expect(decideQuota({ usedFree: 1000, credits: 5 })).toEqual({
+    expect(decideQuota({ usedFree: 50_000, credits: 0 })).toEqual({
       ok: true,
-      bucket: "credit",
-    });
-  });
-
-  it("exhausts when free and credit are gone", () => {
-    expect(decideQuota({ usedFree: 1000, credits: 0 })).toMatchObject({
-      ok: false,
-      reason: "exhausted",
+      bucket: "free",
     });
   });
 });

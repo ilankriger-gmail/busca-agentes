@@ -19,7 +19,9 @@ export function createHostedSearchBackend(options: {
         },
       });
       if (res.status === 429) {
-        throw Object.assign(new Error("quota"), { status: 429 });
+        throw Object.assign(new Error("Too many requests. Retry shortly."), {
+          status: 429,
+        });
       }
       if (!res.ok) {
         throw new Error(`Hosted search failed (${res.status})`);

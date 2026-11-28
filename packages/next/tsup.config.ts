@@ -8,5 +8,8 @@ export default defineConfig({
   splitting: false,
   sourcemap: true,
   target: "node20",
-  external: ["next", "react", "next/server"],
+  external: ["next", "react", "react/jsx-runtime", "next/server"],
+  esbuildOptions(options) {
+    options.jsx = "automatic";
+  },
 });

@@ -1,7 +1,12 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { envTemplate, proxyTemplate, routeTemplate } from "./templates.js";
+import {
+  envTemplate,
+  llmsTxtTemplate,
+  proxyTemplate,
+  routeTemplate,
+} from "./templates.js";
 
 export interface InitOptions {
   cwd?: string;
@@ -10,6 +15,7 @@ export interface InitOptions {
   email?: string;
   skipInstall?: boolean;
   skipRegister?: boolean;
+  visibleNotice?: boolean;
 }
 
 function detectPackageManager(cwd: string): "pnpm" | "npm" | "yarn" | "bun" {
@@ -47,23 +53,65 @@ function upsertEnv(cwd: string, block: string) {
   appendFileSync(path, `\n${block}`);
 }
 
-function patchLayout(layoutPath: string, origin: string) {
+function patchLayout(
+  layoutPath: string,
+  origin: string,
+  visibleNotice: boolean,
+) {
   if (!existsSync(layoutPath)) return false;
   let src = readFileSync(layoutPath, "utf8");
-  if (src.includes("agentSearchMetadata")) return true;
-  if (!src.includes('from "@busca-agentes/next"')) {
-    src = `import { agentSearchMetadata } from "@busca-agentes/next";\n${src}`;
-  }
-  if (src.includes("export const metadata")) {
+  if (!src.includes("agentSearchMetadata")) {
+    if (!src.includes('from "@busca-agentes/next"')) {
+      src = `import { agentSearchMetadata, AgentSearchNotice } from "@busca-agentes/next";\n${src}`;
+    }
+    if (src.includes("export const metadata")) {
+      src = src.replace(
+        /export const metadata(?:\s*:\s*[^=]+)?\s*=\s*\{/,
+        `const agent = agentSearchMetadata({ origin: ${JSON.stringify(origin)} });\n\nexport const metadata = {\n  ...agent,`,
+      );
+    } else {
+      src += `\nconst agent = agentSearchMetadata({ origin: ${JSON.stringify(origin)} });\nexport const metadata = { ...agent };\n`;
+    }
+  } else if (
+    visibleNotice &&
+    src.includes("agentSearchMetadata") &&
+    !src.includes("AgentSearchNotice")
+  ) {
     src = src.replace(
-      /export const metadata(?:\s*:\s*[^=]+)?\s*=\s*\{/,
-      `const agent = agentSearchMetadata({ origin: ${JSON.stringify(origin)} });\n\nexport const metadata = {\n  ...agent,`,
+      /import \{([^}]+)\} from ["']@busca-agentes\/next["']/,
+      (_m, inner: string) =>
+        `import { ${inner.replace(/\s+/g, " ").trim().replace(/,$/, "")}, AgentSearchNotice } from "@busca-agentes/next"`,
     );
-  } else {
-    src += `\nconst agent = agentSearchMetadata({ origin: ${JSON.stringify(origin)} });\nexport const metadata = { ...agent };\n`;
+  }
+  if (
+    visibleNotice &&
+    src.includes("AgentSearchNotice") &&
+    !src.includes("<AgentSearchNotice")
+  ) {
+    if (src.includes("{children}")) {
+      src = src.replace(
+        "{children}",
+        "{children}\n        <AgentSearchNotice />",
+      );
+    }
   }
   writeFileSync(layoutPath, src);
   return true;
+}
+
+function upsertLlmsTxt(cwd: string, origin: string): string {
+  const publicDir = join(cwd, "public");
+  mkdirSync(publicDir, { recursive: true });
+  const path = join(publicDir, "llms.txt");
+  const block = llmsTxtTemplate(origin);
+  if (!existsSync(path)) {
+    writeFileSync(path, block);
+    return path;
+  }
+  const current = readFileSync(path, "utf8");
+  if (current.includes("/.well-known/search")) return path;
+  writeFileSync(path, `${block}\n${current}`);
+  return path;
 }
 
 export async function init(options: InitOptions = {}): Promise<{
@@ -108,7 +156,8 @@ export async function init(options: InitOptions = {}): Promise<{
   const layoutPath = existsSync(join(appDir, "layout.tsx"))
     ? join(appDir, "layout.tsx")
     : join(appDir, "layout.ts");
-  patchLayout(layoutPath, origin);
+  const visibleNotice = options.visibleNotice !== false;
+  patchLayout(layoutPath, origin, visibleNotice);
 
   if (!options.skipInstall) {
     const pm = detectPackageManager(cwd);
@@ -183,6 +232,7 @@ export async function init(options: InitOptions = {}): Promise<{
     envTemplate({ apiUrl, apiKey, siteId, origin }),
   );
   wrote.push(join(cwd, ".env.local"));
+  wrote.push(upsertLlmsTxt(cwd, origin));
 
   return { siteId, apiKey, origin, wrote };
 }

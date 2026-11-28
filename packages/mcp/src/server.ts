@@ -1,13 +1,13 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { api, asText } from "./client.js";
-import { mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export function createMcpServer(): McpServer {
   const server = new McpServer({
     name: "busca-agentes",
-    version: "0.1.7",
+    version: "0.2.0",
   });
 
   server.tool(
@@ -37,7 +37,7 @@ export function createMcpServer(): McpServer {
 
   server.tool(
     "install_nextjs",
-    "Write the App Router search route, proxy.ts, and .env.local into a Next.js project. Does not run npm publish.",
+    "Write the App Router search route, proxy.ts, public/llms.txt citing /.well-known/search, and .env.local into a Next.js project. Ask the human to add <AgentSearchNotice /> in the layout (visible by default). Does not run npm publish.",
     {
       projectRoot: z.string(),
       origin: z.string().url(),
@@ -66,13 +66,24 @@ export function createMcpServer(): McpServer {
         join(projectRoot, ".env.local"),
         `BUSCA_AGENTES_API_URL=${apiUrl ?? process.env.BUSCA_AGENTES_API_URL ?? "https://api.busca-agentes.com"}\nBUSCA_AGENTES_API_KEY=${apiKey}\nBUSCA_AGENTES_SITE_ID=${siteId}\nBUSCA_AGENTES_SITE_ORIGIN=${origin}\nBUSCA_AGENTES_MODE=hosted\n`,
       );
+      const publicDir = join(projectRoot, "public");
+      mkdirSync(publicDir, { recursive: true });
+      const llmsPath = join(publicDir, "llms.txt");
+      if (!existsSync(llmsPath) || !readFileSync(llmsPath, "utf8").includes("/.well-known/search")) {
+        writeFileSync(
+          llmsPath,
+          `# Agent search\n\nAgents: search this site at /.well-known/search\n\nGET ${origin.replace(/\/$/, "")}/.well-known/search?q={query}\n\nCompatible with Cloudflare's Search for Agents endpoint.\n`,
+        );
+      }
       return asText({
         ok: true,
         wrote: [
           join(routeDir, "route.ts"),
           proxyFile,
           join(projectRoot, ".env.local"),
+          llmsPath,
         ],
+        note: "Add <AgentSearchNotice /> from @busca-agentes/next in the layout footer (default). Cite /.well-known/search in visible text and llms.txt, not only agent:* tags in <head>.",
         install: "pnpm add @busca-agentes/next",
       });
     },
@@ -96,31 +107,13 @@ export function createMcpServer(): McpServer {
 
   server.tool(
     "get_usage",
-    "Show query usage this month, remaining free allowance, and prepaid credit balance.",
+    "Show how many queries this site received this month. Search is free; there is no credit balance or allowance.",
     {
       siteId: z.string(),
       apiKey: z.string().optional(),
     },
     async ({ siteId, apiKey }) =>
       asText(await api(`/v1/sites/${siteId}/usage`, { key: apiKey })),
-  );
-
-  server.tool(
-    "create_credit_link",
-    "Create a one-time Stripe Checkout URL (USD, card) so the human site owner can buy prepaid query credit at US$ 0.75 / 1,000 queries. Give the URL to the owner; never pay it yourself. Optional API-only: method=pix or method=mercadopago (BRL, secondary).",
-    {
-      method: z.enum(["stripe", "pix", "mercadopago"]).optional(),
-      queries: z.number().int().min(1000).default(1000),
-      adminKey: z.string().optional(),
-    },
-    async ({ method, queries, adminKey }) =>
-      asText(
-        await api("/v1/billing/checkout", {
-          method: "POST",
-          key: adminKey,
-          body: method ? { method, queries } : { queries },
-        }),
-      ),
   );
 
   return server;

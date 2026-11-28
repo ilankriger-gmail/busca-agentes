@@ -1,6 +1,6 @@
 {
   "name": "@busca-agentes/next",
-  "version": "0.1.7",
+  "version": "0.2.0",
   "description": "Next.js App Router helpers for /.well-known/search, compatible with Cloudflare Search for Agents",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -25,7 +25,10 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@busca-agentes/core": "^0.1.2"
+    "@busca-agentes/core": "^0.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19"
   },
   "peerDependencies": {
     "next": ">=14",

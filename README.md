@@ -9,11 +9,13 @@ Hosted [`/.well-known/search`](https://developers.cloudflare.com/ai-search/how-t
 
 **Free and open source (MIT). No account billing.**
 
-Primary audience: **developer-tool documentation sites**, where coding agents (Claude Code, Codex, Cursor, OpenCode) already search.
+Primary audience: **developer-tool documentation sites**, where coding agents (Claude Code, Codex, Cursor / Grok Build, OpenCode) already search.
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=busca-agentes&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBidXNjYS1hZ2VudGVzL21jcCJdfQ%3D%3D)
 
-Install notes below are written so a coding agent (Claude Code, Cursor, Codex) can follow them step by step.
+[Grok Build (formerly Cursor)](https://busca-agentes.com/docs/grok-build) uses the same MCP install.
+
+Install notes below are written so a coding agent (Claude Code, Cursor / Grok Build, Codex) can follow them step by step.
 
 ```bash
 npx busca-agentes init --origin https://your-docs.com --email you@your-docs.com
@@ -29,6 +31,7 @@ Cite `/.well-known/search` in visible text and in `llms.txt`, not only as `agent
 - llms.txt: https://busca-agentes.com/llms.txt
 - Demo store: https://busca-agentes.com/demo
 - Live search: https://busca-agentes.com/.well-known/search?q=free+shipping
+- Grok Build MCP: https://busca-agentes.com/docs/grok-build
 
 ## npm packages
 

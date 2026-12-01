@@ -4,7 +4,9 @@ Add a **`/.well-known/search`** endpoint to any **Next.js** site, compatible wit
 
 Free and open source (MIT). No account billing.
 
-Install notes below are written so a coding agent (Claude Code, Cursor, Codex) can follow them step by step.
+Install notes below are written so a coding agent (Claude Code, Cursor / Grok Build, Codex) can follow them step by step.
+
+Grok Build (formerly Cursor) MCP: https://busca-agentes.com/docs/grok-build
 
 ## One command
 

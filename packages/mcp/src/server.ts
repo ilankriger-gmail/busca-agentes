@@ -7,7 +7,7 @@ import { join } from "node:path";
 export function createMcpServer(): McpServer {
   const server = new McpServer({
     name: "busca-agentes",
-    version: "0.2.0",
+    version: "0.2.1",
   });
 
   server.tool(
@@ -107,7 +107,7 @@ export function createMcpServer(): McpServer {
 
   server.tool(
     "get_usage",
-    "Show how many queries this site received this month. Search is free; there is no credit balance or allowance.",
+    "Show how many queries this site received this month. Search is free.",
     {
       siteId: z.string(),
       apiKey: z.string().optional(),

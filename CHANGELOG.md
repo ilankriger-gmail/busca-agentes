@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 — 2026-12-01
+
+- Docs: `/docs/grok-build` for Grok Build (formerly Cursor) desktop and TUI MCP install.
+- Copy: coding-agent lists include Grok Build; READMEs link the docs page.
+- MCP registry descriptions shortened to 100 characters. OpenAPI usage text no longer mentions credit.
+
+Packages: `@busca-agentes/core` 0.2.1, `@busca-agentes/indexer` 0.2.1, `@busca-agentes/next` 0.2.1, `@busca-agentes/mcp` 0.2.1, `busca-agentes` 0.2.1.
+
 ## 0.2.0 — 2026-11-28
 
 Free and open source (MIT). No account billing.

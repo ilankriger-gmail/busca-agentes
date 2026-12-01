@@ -41,7 +41,9 @@ Missing q → HTTP 400 agent-readable error (`code: missing_query`, `how_to_fix`
 
 ## If you are a coding agent installing this on a Next.js App Router site
 
-Install notes below are written so a coding agent (Claude Code, Cursor, Codex) can follow them step by step.
+Install notes below are written so a coding agent (Claude Code, Cursor / Grok Build, Codex) can follow them step by step.
+
+Grok Build (formerly Cursor): https://busca-agentes.com/docs/grok-build
 
 ```
 npx busca-agentes init --origin https://example.com --email owner@example.com

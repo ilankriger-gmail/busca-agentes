@@ -35,6 +35,20 @@ Optional env: `BUSCA_AGENTES_API_URL` (default https://api.busca-agentes.com), `
 | `index_site` | Crawls the sitemap and indexes pages |
 | `get_usage` | Query count this month |
 
+## Skills (`io.modelcontextprotocol/skills`)
+
+The TypeScript SDK in use (`@modelcontextprotocol/sdk` 1.32.x) advertises `capabilities.extensions` but does not implement `skills/list` or `skills/get`. This package follows [the Skills extension spec](https://modelcontextprotocol.io/extensions/skills/overview) with `setRequestHandler` plus ordinary `resources/read` for `skill://` files. `directoryRead` is not declared.
+
+Skill served: **`add-agent-search-nextjs`** (`skill://add-agent-search-nextjs/SKILL.md`). Same text as `skills/add-agent-search-nextjs/SKILL.md` in the repo.
+
+Methods: `skills/list`, `skills/get`. Unknown URI → JSON-RPC `-32602`.
+
+## Streamable HTTP
+
+Local (127.0.0.1 only): `pnpm --filter @busca-agentes/mcp start:http` → `http://127.0.0.1:3939/mcp`.
+
+Hosted API route `POST /mcp` is **off unless** `BUSCA_REMOTE_MCP=1`. Do not enable in production. Auth is the same Bearer model as the hosted API (`ba_admin_` / `ba_live_`). Rate limit is the same anti-abuse cap (~120 requests / minute / account). stdio remains the supported transport.
+
 MCP Registry name: `com.busca-agentes/mcp`
 
 License: MIT

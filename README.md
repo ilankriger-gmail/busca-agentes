@@ -1,10 +1,5 @@
 # Busca para Agentes
 
-[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.busca--agentes%2Fmcp-blue)](https://registry.modelcontextprotocol.io/v0.1/servers/com.busca-agentes%2Fmcp/versions/latest)
-[![npm](https://img.shields.io/npm/v/busca-agentes?label=busca-agentes)](https://www.npmjs.com/package/busca-agentes)
-[![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-
-
 Hosted [`/.well-known/search`](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/) for **Next.js sites that are not on Cloudflare** (Vercel or elsewhere). Compatible with [Cloudflare's Search for Agents endpoint](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/). AI agents send a question and get relevant Markdown chunks with source URLs instead of crawling.
 
 **Free and open source (MIT). No account billing.**
@@ -76,7 +71,7 @@ npx busca-agentes init --origin https://your-site.com --email you@your-site.com
 
 This installs `@busca-agentes/next`, creates `app/.well-known/search/route.ts`, adds `proxy.ts` (QUERY shim on Next.js 16), injects `agent:*` and `<AgentSearchNotice />`, writes `public/llms.txt` citing the endpoint, registers the site, and starts indexing `sitemap.xml`.
 
-MCP: `pnpm --filter @busca-agentes/mcp start` (stdio) or `start:http`. Tools: `create_account`, `register_site`, `install_nextjs`, `index_site`, `get_usage`.
+MCP: `pnpm --filter @busca-agentes/mcp start` (stdio) or `start:http`. Tools: `create_account`, `register_site`, `install_nextjs`, `index_site`, `get_usage`. Skill `add-agent-search-nextjs` (`io.modelcontextprotocol/skills`). Hosted `POST /mcp` is off unless `BUSCA_REMOTE_MCP=1` (not for production).
 
 ## Monorepo
 
@@ -105,6 +100,7 @@ See `.env.example`. No real secrets belong in the repository.
 | `DATABASE_URL` | Neon (Postgres + pgvector). Empty → PGlite |
 | `AI_GATEWAY_API_KEY` / `OPENAI_API_KEY` | embeddings |
 | `BUSCA_AGENTES_API_URL` / `BUSCA_AGENTES_API_KEY` | Next.js site in hosted mode |
+| `BUSCA_REMOTE_MCP` | Hosted API. Set to `1` to serve Streamable HTTP at `/mcp`. Off by default. Do not enable in production. Bearer admin/site key; ~120 req/min anti-abuse. |
 
 ## Publish and deploy
 

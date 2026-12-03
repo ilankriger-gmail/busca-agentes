@@ -3,6 +3,11 @@ import { randomUUID } from "node:crypto";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { createMcpServer } from "./server.js";
 
+/**
+ * Local Streamable HTTP (127.0.0.1). For the hosted API, use
+ * `handleMcpHttpRequest` behind `BUSCA_REMOTE_MCP=1` (off by default).
+ */
+
 const port = Number(process.env.MCP_PORT ?? 3939);
 
 const httpServer = createServer(async (req, res) => {

@@ -52,7 +52,7 @@ npx -y @busca-agentes/mcp
 
 That command installs `@busca-agentes/next`, writes `app/.well-known/search/route.ts`, writes `proxy.ts` (QUERY shim), injects `agent:*` metadata and `<AgentSearchNotice />`, writes `public/llms.txt` citing the endpoint, registers the site, and starts indexing `sitemap.xml`.
 
-MCP server `@busca-agentes/mcp` tools: `create_account`, `register_site`, `install_nextjs`, `index_site`, `get_usage`.
+MCP server `@busca-agentes/mcp` tools: `create_account`, `register_site`, `install_nextjs`, `index_site`, `get_usage`. Skill `add-agent-search-nextjs` (`io.modelcontextprotocol/skills`). Hosted `POST /mcp` is off unless `BUSCA_REMOTE_MCP=1` (not for production; Bearer same as the API).
 
 Hosted API OpenAPI: `apps/api/public/openapi.yaml`.
 Spec decisions: `SPEC.md`.

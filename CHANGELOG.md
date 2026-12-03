@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 — 2026-12-03
+
+Skills over MCP + Streamable HTTP. **Not published** to npm or the MCP Registry. **Not deployed.** Remote MCP stays off.
+
+- MCP extension `io.modelcontextprotocol/skills` (SEP-2640). SDK 1.32.x has no native `skills/list` / `skills/get`; the server registers them per the spec and advertises `capabilities.extensions["io.modelcontextprotocol/skills"]` plus `resources`. `directoryRead` is not declared.
+- Skill **`add-agent-search-nextjs`**: `skill://add-agent-search-nextjs/SKILL.md`, also at `skills/add-agent-search-nextjs/SKILL.md`. Tools `create_account` → `register_site` → `install_nextjs` → `index_site` → `get_usage`. Free MIT; never quote a price. Final check: `GET /.well-known/search?q=...` returns 200.
+- Streamable HTTP: `handleMcpHttpRequest` (Web `Request`/`Response`, stateless JSON). Hosted `POST /mcp` behind `BUSCA_REMOTE_MCP=1` (default off). Same Bearer keys as the API; ~120 req/min anti-abuse. Do not enable in production.
+- Tests: skills list/get/read and an MCP test client over HTTP listing tools and skills.
+
+Package: `@busca-agentes/mcp` 0.3.0. Other npm packages unchanged.
+
 ## 0.2.1 — 2026-12-01
 
 - Docs: `/docs/grok-build` for Grok Build (formerly Cursor) desktop and TUI MCP install.

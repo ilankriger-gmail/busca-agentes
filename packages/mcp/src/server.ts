@@ -3,12 +3,28 @@ import { z } from "zod";
 import { api, asText } from "./client.js";
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import {
+  registerSkillsExtension,
+  SKILLS_EXTENSION_ID,
+  SKILLS_INSTRUCTIONS,
+} from "./skills.js";
 
 export function createMcpServer(): McpServer {
-  const server = new McpServer({
-    name: "busca-agentes",
-    version: "0.2.1",
-  });
+  const server = new McpServer(
+    {
+      name: "busca-agentes",
+      version: "0.3.0",
+    },
+    {
+      capabilities: {
+        resources: {},
+        extensions: {
+          [SKILLS_EXTENSION_ID]: {},
+        },
+      },
+      instructions: SKILLS_INSTRUCTIONS,
+    },
+  );
 
   server.tool(
     "create_account",
@@ -115,6 +131,8 @@ export function createMcpServer(): McpServer {
     async ({ siteId, apiKey }) =>
       asText(await api(`/v1/sites/${siteId}/usage`, { key: apiKey })),
   );
+
+  registerSkillsExtension(server);
 
   return server;
 }

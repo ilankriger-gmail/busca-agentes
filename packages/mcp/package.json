@@ -1,6 +1,6 @@
 {
   "name": "@busca-agentes/mcp",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "MCP server to install and operate Busca para Agentes on a Next.js site",
   "type": "module",
   "mcpName": "com.busca-agentes/mcp",
@@ -17,7 +17,8 @@
   },
   "files": [
     "dist",
-    "server.json"
+    "server.json",
+    "skills"
   ],
   "scripts": {
     "build": "tsup",
@@ -30,7 +31,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.22.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^3.25.0"
   },
   "engines": {

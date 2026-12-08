@@ -1,0 +1,20 @@
+{
+  "name": "busca-agentes",
+  "displayName": "Busca para Agentes",
+  "version": "0.3.0",
+  "description": "Add /.well-known/search to a Next.js site. Compatible with Cloudflare's Search for Agents endpoint. Free MIT.",
+  "author": {
+    "name": "Ilan Kriger",
+    "url": "https://github.com/ilankriger-gmail/busca-agentes"
+  },
+  "homepage": "https://busca-agentes.com",
+  "repository": "https://github.com/ilankriger-gmail/busca-agentes",
+  "license": "MIT",
+  "keywords": ["mcp", "search", "nextjs", "agents", "well-known"],
+  "mcpServers": {
+    "busca-agentes": {
+      "command": "npx",
+      "args": ["-y", "@busca-agentes/mcp"]
+    }
+  }
+}

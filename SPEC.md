@@ -72,3 +72,6 @@ Cloudflare OPTIONS on the live endpoint returns **405**. We return **204** with 
 
 14. **Remote Streamable HTTP MCP**  
     `handleMcpHttpRequest` in `@busca-agentes/mcp` uses `WebStandardStreamableHTTPServerTransport` (stateless JSON). Hosted `apps/api` `POST /mcp` is gated by `BUSCA_REMOTE_MCP=1` (default off). Do not enable in production. Auth is the hosted API Bearer key (`ba_admin_` / `ba_live_`). Rate limit is the existing ~120 req/min anti-abuse cap. stdio remains the supported transport. This is preparation for a ChatGPT plugin / AgentCore / Orthogonal connector, not a live remote server.
+
+15. **Interoperable Context packaging (2026-12-08)**  
+    Agent Skill at `skills/add-agent-search-nextjs/` matches [agentskills.io](https://agentskills.io/specification) (`name` = directory, `description` ≤ 1024, optional `license`/`compatibility` only). Install: `npx skills add ilankriger-gmail/busca-agentes --skill add-agent-search-nextjs`. Portable Agent Plugins 1.0: repo-root `plugin.json` + `mcp.json` (stdio `npx -y @busca-agentes/mcp`). Claude Code: `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` with `source: "./"` — not submitted to any directory. Customer AGENTS.md: `docs/AGENTS-snippet.md`.

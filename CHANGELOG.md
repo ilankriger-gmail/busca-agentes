@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-08 — Interoperable Context packaging
+
+MCP, Agent Skills, Agent Plugins, and AGENTS.md. **Not published** to npm or the MCP Registry. **Not submitted** to any plugin directory.
+
+- Agent Skill `skills/add-agent-search-nextjs` checked against [agentskills.io](https://agentskills.io/specification) (`license: MIT`, `compatibility`). Installable with `npx skills add`.
+- Portable Agent Plugins 1.0: `plugin.json` + `mcp.json` (stdio `npx -y @busca-agentes/mcp`) + `skills/`.
+- Claude Code: `.claude-plugin/plugin.json` and local `marketplace.json` (`source: "./"`).
+- Copyable customer rules: `docs/AGENTS-snippet.md`. README and `llms.txt` have an "Install as skill / plugin / AGENTS.md" section.
+
+No npm package version bump.
+
 ## 0.3.0 — 2026-12-03
 
 Skills over MCP + Streamable HTTP. **Not published** to npm or the MCP Registry. **Not deployed.** Remote MCP stays off.

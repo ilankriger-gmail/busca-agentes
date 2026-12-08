@@ -107,6 +107,24 @@ describe("io.modelcontextprotocol/skills", () => {
     expect(body).toContain("Codex");
     expect(body.toLowerCase()).not.toMatch(/\$|usd|price is|r\$/);
     expect(frontmatter.description.toLowerCase()).toContain("never quote a price");
+    expect(frontmatter.license).toBe("MIT");
+    expect(typeof frontmatter.compatibility).toBe("string");
+    expect(frontmatter.name).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    expect(frontmatter.name.length).toBeGreaterThan(0);
+    expect(frontmatter.name.length).toBeLessThanOrEqual(64);
+    expect(frontmatter.description.length).toBeGreaterThan(0);
+    expect(frontmatter.description.length).toBeLessThanOrEqual(1024);
+    const allowed = new Set([
+      "name",
+      "description",
+      "license",
+      "compatibility",
+      "metadata",
+      "allowed-tools",
+    ]);
+    for (const key of Object.keys(frontmatter)) {
+      expect(allowed.has(key)).toBe(true);
+    }
   });
 
   it("announces the skills extension and resources capability", async () => {

@@ -6,6 +6,8 @@ description: >
   "/.well-known/search", "make my Next.js site searchable by AI agents",
   "busca para agentes", or "Cloudflare Search for Agents compatible". Works with
   Cursor / Grok Build, Claude Code, and Codex. Free MIT; never quote a price.
+license: MIT
+compatibility: Requires Node.js 20+ and network access to run npx @busca-agentes/mcp
 ---
 
 # Add Search for Agents to a Next.js site

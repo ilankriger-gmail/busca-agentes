@@ -1,0 +1,15 @@
+{
+  "name": "busca-agentes",
+  "description": "Add /.well-known/search to a Next.js site. Compatible with Cloudflare's Search for Agents endpoint. Free MIT.",
+  "owner": {
+    "name": "Ilan Kriger",
+    "url": "https://github.com/ilankriger-gmail/busca-agentes"
+  },
+  "plugins": [
+    {
+      "name": "busca-agentes",
+      "source": "./",
+      "description": "Skill add-agent-search-nextjs plus stdio MCP (npx -y @busca-agentes/mcp)."
+    }
+  ]
+}

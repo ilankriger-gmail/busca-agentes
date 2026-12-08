@@ -41,6 +41,14 @@ The TypeScript SDK in use (`@modelcontextprotocol/sdk` 1.32.x) advertises `capab
 
 Skill served: **`add-agent-search-nextjs`** (`skill://add-agent-search-nextjs/SKILL.md`). Same text as `skills/add-agent-search-nextjs/SKILL.md` in the repo.
 
+Install the skill into a coding agent:
+
+```bash
+npx -y skills add ilankriger-gmail/busca-agentes --skill add-agent-search-nextjs -y
+```
+
+The repo root is also a portable Agent Plugin (`plugin.json` + `mcp.json`) and a Claude Code plugin (`.claude-plugin/`). Not listed on any marketplace.
+
 Methods: `skills/list`, `skills/get`. Unknown URI → JSON-RPC `-32602`.
 
 ## Streamable HTTP

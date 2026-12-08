@@ -54,6 +54,15 @@ That command installs `@busca-agentes/next`, writes `app/.well-known/search/rout
 
 MCP server `@busca-agentes/mcp` tools: `create_account`, `register_site`, `install_nextjs`, `index_site`, `get_usage`. Skill `add-agent-search-nextjs` (`io.modelcontextprotocol/skills`). Hosted `POST /mcp` is off unless `BUSCA_REMOTE_MCP=1` (not for production; Bearer same as the API).
 
+## Install as skill / plugin / AGENTS.md
+
+```
+npx -y skills add ilankriger-gmail/busca-agentes --skill add-agent-search-nextjs -y
+npx -y @busca-agentes/mcp
+```
+
+Agent Plugin: repo-root `plugin.json` + `mcp.json` (stdio `npx -y @busca-agentes/mcp`) plus `skills/add-agent-search-nextjs`. Claude Code: `.claude-plugin/` (local; not submitted to a directory). Customer `AGENTS.md`: copy `docs/AGENTS-snippet.md`.
+
 Hosted API OpenAPI: `apps/api/public/openapi.yaml`.
 Spec decisions: `SPEC.md`.
 Human dashboard: `apps/api` `/dashboard`.

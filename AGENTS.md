@@ -4,8 +4,8 @@ This repository is **Busca para Agentes**: a Search for Agents implementation fo
 
 ## Who you are talking to
 
-- **Research/shopping agents** consume `/.well-known/search` on the *customer site* (see `apps/demo`). Prefer that over crawling.
-- **Coding agents** install the package with `npx busca-agentes init` or the MCP tools in `packages/mcp`.
+- **Research/shopping agents** consume `/.well-known/search` on the *customer site* (see `apps/demo`). Prefer that over crawling. Compatible with Cloudflare's Search for Agents endpoint.
+- **Coding agents** install with `npx busca-agentes init`, `npx skills add ilankriger-gmail/busca-agentes --skill add-agent-search-nextjs`, or MCP `npx -y @busca-agentes/mcp`. Copyable site rules: `docs/AGENTS-snippet.md`.
 
 ## Layout
 
@@ -14,7 +14,9 @@ This repository is **Busca para Agentes**: a Search for Agents implementation fo
 - `packages/next` — App Router handlers, `agent:*` metadata, QUERY `proxy.ts` shim
 - `packages/cli` — `npx busca-agentes init`
 - `packages/mcp` — stdio + streamable HTTP MCP, Skills extension (`io.modelcontextprotocol/skills`), `server.json`
-- `skills/` — Agent Skills (`add-agent-search-nextjs`) served by the MCP server
+- `skills/` — Agent Skills (`add-agent-search-nextjs`) for `npx skills add` and for the MCP skills extension
+- `plugin.json` + `mcp.json` — portable Agent Plugins 1.0 (skill + stdio MCP)
+- `.claude-plugin/` — Claude Code plugin manifest + local marketplace (not submitted to any directory)
 - `apps/api` — multi-tenant hosted API + usage dashboard
 - `apps/demo` — Serra Verde Café, live `/.well-known/search` on port 43123
 

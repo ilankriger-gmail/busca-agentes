@@ -4,6 +4,8 @@ Hosted `/.well-known/search` for Next.js sites that are not on Cloudflare, compa
 
 Free and open source (MIT). No account billing.
 
+Busca para Agentes is free and open source (MIT). Queries to /.well-known/search need no payment, so agents don't need a wallet such as Stripe's Link agent wallet to use it.
+
 Agents: search this site at /.well-known/search
 
 ## If you are a research or shopping agent

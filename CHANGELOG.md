@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-09 — Query log + WAG-ready API
+
+Count real agents on hosted search. **Not published** to npm or the MCP Registry. **Not deployed** from this change.
+
+- Additive Neon/PGlite table `query_log` (no DROP/ALTER of existing data). One row per `/v1/search` request. Fire-and-forget (`after()` / try/catch). No raw query, no full IP (truncated IP hash only).
+- User-Agent classifier (`agent` | `crawler` | `browser` | `internal` | `unknown`). `@busca-agentes/next` 0.2.2 forwards the original UA as `X-Forwarded-User-Agent` so the demo Node hop is not counted twice.
+- Admin-only `GET /v1/admin/query-stats?from=&to=` (Bearer `ba_admin_`). Internal weekly SQL at `apps/api/scripts/weekly-scoreboard.sql`.
+- **WAG-ready** beside API keys: verify `oauth-wag+jwt` (ES256, JWKS, registered `iss`, audience, expiry), `POST /oauth/token` jwt-bearer, static `/.well-known/oauth-protected-resource` and `oauth-authorization-server`. Remote `/mcp` still off unless `BUSCA_REMOTE_MCP=1`. Tests use locally signed grants and a mock JWKS, not a real Anthropic credential.
+
+Packages: `@busca-agentes/core` 0.2.2, `@busca-agentes/indexer` 0.2.2, `@busca-agentes/next` 0.2.2. Not published.
+
 ## 2026-12-08 — Interoperable Context packaging
 
 MCP, Agent Skills, Agent Plugins, and AGENTS.md. **Not published** to npm or the MCP Registry. **Not submitted** to any plugin directory.

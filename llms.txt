@@ -66,3 +66,16 @@ Agent Plugin: repo-root `plugin.json` + `mcp.json` (stdio `npx -y @busca-agentes
 Hosted API OpenAPI: `apps/api/public/openapi.yaml`.
 Spec decisions: `SPEC.md`.
 Human dashboard: `apps/api` `/dashboard`.
+
+## Workload Authorization Grant
+
+The hosted API is WAG-ready beside existing Bearer API keys (`ba_live_` / `ba_admin_`). It follows Anthropic's Workload Authorization Grant guide and draft-carleton-workload-authz-grant-02:
+
+- `GET https://api.busca-agentes.com/.well-known/oauth-protected-resource`
+- `GET https://api.busca-agentes.com/.well-known/oauth-authorization-server` (`grant_types_supported` includes `urn:ietf:params:oauth:grant-type:jwt-bearer`)
+- `POST https://api.busca-agentes.com/oauth/token` with `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer` and `assertion=<WAG JWT>`
+- `GET /v1/search` also accepts the WAG JWT as `Authorization: Bearer` (and `ba_wag_` access tokens)
+
+Validation: registered `iss`, `typ=oauth-wag+jwt`, ES256 via the issuer JWKS, audience = `https://api.busca-agentes.com`, expiry. Identity is `iss` + `sub`. Customer issuers are configured by the operator (`BUSCA_WAG_ISSUERS`); none are hardcoded. Tests used locally signed ES256 grants and a mock JWKS, not a real Anthropic credential. Claude Tag tokens are a different format and are not accepted. Remote `POST /mcp` stays off unless `BUSCA_REMOTE_MCP=1`.
+
+Search logging counts one row per request and does not store the raw query or a full IP.

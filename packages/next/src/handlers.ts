@@ -37,7 +37,10 @@ function configFromEnv(overrides: AgentSearchConfig = {}): AgentSearchConfig {
   };
 }
 
-export function resolveBackend(config: AgentSearchConfig): SearchBackend {
+export function resolveBackend(
+  config: AgentSearchConfig,
+  incoming?: Request,
+): SearchBackend {
   if (config.backend) return config.backend;
   if (config.mode === "hosted" || !config.backend) {
     if (!config.apiKey) {
@@ -52,6 +55,7 @@ export function resolveBackend(config: AgentSearchConfig): SearchBackend {
     return createHostedSearchBackend({
       apiUrl: config.apiUrl ?? "https://api.busca-agentes.com",
       apiKey: config.apiKey,
+      incoming,
     });
   }
   throw new Error("Direct mode requires an explicit backend (Postgres/PGlite).");
@@ -79,7 +83,7 @@ export function createSearchHandlers(
     const config = configFromEnv(overrides);
     try {
       return await handleSearchRequest(request, {
-        backend: resolveBackend(config),
+        backend: resolveBackend(config, request),
         quota: config.quota,
         siteId: config.siteId,
         maxResults: config.maxResults,

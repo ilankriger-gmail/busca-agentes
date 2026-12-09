@@ -5,7 +5,11 @@ export {
   type AgentSearchMode,
   type SearchRouteHandlers,
 } from "./handlers.js";
-export { createHostedSearchBackend } from "./hosted.js";
+export {
+  createHostedSearchBackend,
+  hostedSearchHeaders,
+  HOSTED_UA,
+} from "./hosted.js";
 export {
   createAgentSearchProxy,
   agentSearchProxyConfig,

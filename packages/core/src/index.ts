@@ -69,6 +69,19 @@ export {
 export { reciprocalRankFusion } from "./rrf.js";
 export { handleSearchRequest } from "./handler.js";
 export {
+  classifyUserAgent,
+  effectiveUserAgent,
+  searchEntryPath,
+  FORWARDED_UA_HEADER,
+  ENTRY_PATH_HEADER,
+  SEARCH_ENTRY_PATHS,
+} from "./user-agent.js";
+export type {
+  ClientKind,
+  ClientClassification,
+  SearchEntryPath,
+} from "./user-agent.js";
+export {
   agentDiscovery,
   agentMetaTags,
   agentYamlFrontMatter,

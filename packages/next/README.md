@@ -6,7 +6,7 @@ Free and open source (MIT). No account billing.
 
 Easiest setup: `npx busca-agentes init --origin https://your-site.com --email you@your-site.com`
 
-Env: `BUSCA_AGENTES_API_KEY` (required), `BUSCA_AGENTES_API_URL` (default https://api.busca-agentes.com).
+Env: `BUSCA_AGENTES_API_KEY` (required), `BUSCA_AGENTES_API_URL` (default https://api.busca-agentes.com). Hosted mode forwards the incoming `User-Agent` to `/v1/search` as `X-Forwarded-User-Agent` so the API can count the original agent once.
 
 ```ts
 // app/.well-known/search/route.ts

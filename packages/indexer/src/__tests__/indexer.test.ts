@@ -6,6 +6,7 @@ import { createHashEmbedder } from "../embed.js";
 import { createPgliteDb } from "../pglite.js";
 import { indexSite } from "../index-site.js";
 import { createHybridSearchBackend } from "../search.js";
+import { insertQueryLog, queryStats } from "../query-log.js";
 import { handleSearchRequest, parseSearchMarkdown } from "@busca-agentes/core";
 
 const HOME_HTML = `<!doctype html><html><head>
@@ -138,6 +139,73 @@ describe("index + hybrid search (PGlite)", () => {
       expect(parsedQuery.hits.length).toBeGreaterThan(0);
       expect(parsedQuery.hits[0].score).toBeGreaterThan(0);
       expect(parsedQuery.hits[0].source).toMatch(/\.md$/);
+    } finally {
+      await handle.close();
+    }
+  });
+});
+
+describe("query_log", () => {
+  it("creates the table additively and aggregates stats", async () => {
+    const handle = await createPgliteDb();
+    try {
+      await handle.db.query(
+        `INSERT INTO accounts (id, email, admin_key_hash, admin_key_prefix)
+         VALUES ('acc_1', 'demo@serra.example', 'x', 'ba_admin_')`,
+      );
+      await handle.db.query(
+        `INSERT INTO sites (id, account_id, origin, api_key_hash, api_key_prefix)
+         VALUES ('site_1', 'acc_1', 'https://serra.example', 'y', 'ba_live_')`,
+      );
+      await insertQueryLog(handle.db, {
+        siteId: "site_1",
+        path: "/.well-known/search",
+        method: "GET",
+        status: 200,
+        userAgent: "Claude-User/1.0",
+        clientKind: "agent",
+        agentIdentity: "https://issuer.example agent/1",
+        country: "BR",
+        latencyMs: 12,
+        ipHash: "abcd",
+      });
+      await insertQueryLog(handle.db, {
+        siteId: "site_1",
+        path: "/v1/search",
+        method: "GET",
+        status: 200,
+        userAgent: "Mozilla/5.0 (compatible; Googlebot/2.1)",
+        clientKind: "crawler",
+        latencyMs: 9,
+      });
+      const from = new Date(Date.now() - 60_000);
+      const to = new Date(Date.now() + 60_000);
+      const stats = await queryStats(handle.db, {
+        from,
+        to,
+        siteIds: ["site_1"],
+      });
+      expect(stats.total).toBe(2);
+      expect(stats.byClientKind).toEqual(
+        expect.arrayContaining([
+          { clientKind: "agent", count: 1 },
+          { clientKind: "crawler", count: 1 },
+        ]),
+      );
+      expect(
+        stats.byAgentIdentity.some(
+          (row) =>
+            row.agentIdentity === "https://issuer.example agent/1" &&
+            row.count === 1,
+        ),
+      ).toBe(true);
+      expect(stats.byDay.length).toBeGreaterThanOrEqual(1);
+      const empty = await queryStats(handle.db, {
+        from,
+        to,
+        siteIds: [],
+      });
+      expect(empty.total).toBe(0);
     } finally {
       await handle.close();
     }

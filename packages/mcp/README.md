@@ -55,7 +55,7 @@ Methods: `skills/list`, `skills/get`. Unknown URI → JSON-RPC `-32602`.
 
 Local (127.0.0.1 only): `pnpm --filter @busca-agentes/mcp start:http` → `http://127.0.0.1:3939/mcp`.
 
-Hosted API route `POST /mcp` is **off unless** `BUSCA_REMOTE_MCP=1`. Do not enable in production. Auth is the same Bearer model as the hosted API (`ba_admin_` / `ba_live_`). Rate limit is the same anti-abuse cap (~120 requests / minute / account). stdio remains the supported transport.
+Hosted API route `POST /mcp` is **off unless** `BUSCA_REMOTE_MCP=1`. Do not enable in production. Auth is the same Bearer model as the hosted API (`ba_admin_` / `ba_live_`, or a verified WAG token). Rate limit is the same anti-abuse cap (~120 requests / minute / account). stdio remains the supported transport.
 
 MCP Registry name: `com.busca-agentes/mcp`
 

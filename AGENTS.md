@@ -9,9 +9,9 @@ This repository is **Busca para Agentes**: a Search for Agents implementation fo
 
 ## Layout
 
-- `packages/core` — Markdown format, GET/QUERY parser, quota math, HTTP handler
-- `packages/indexer` — sitemap, extract, chunk, embed, pgvector hybrid search, PGlite/Neon
-- `packages/next` — App Router handlers, `agent:*` metadata, QUERY `proxy.ts` shim
+- `packages/core` — Markdown format, GET/QUERY parser, quota math, HTTP handler, User-Agent classifier
+- `packages/indexer` — sitemap, extract, chunk, embed, pgvector hybrid search, PGlite/Neon, `query_log`
+- `packages/next` — App Router handlers, `agent:*` metadata, QUERY `proxy.ts` shim, forwards original User-Agent to the hosted API
 - `packages/cli` — `npx busca-agentes init`
 - `packages/mcp` — stdio + streamable HTTP MCP, Skills extension (`io.modelcontextprotocol/skills`), `server.json`
 - `skills/` — Agent Skills (`add-agent-search-nextjs`) for `npx skills add` and for the MCP skills extension

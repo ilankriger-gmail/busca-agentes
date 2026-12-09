@@ -14,3 +14,9 @@ export { indexSite, type IndexResult } from "./index-site.js";
 export { createPgliteDb, type PgliteHandle } from "./pglite.js";
 export { createNeonDb, createDatabaseFromEnv } from "./neon.js";
 export { createPostgresQuotaStore } from "./quota-store.js";
+export {
+  insertQueryLog,
+  queryStats,
+  type QueryLogRow,
+  type QueryStats,
+} from "./query-log.js";
